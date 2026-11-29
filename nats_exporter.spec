@@ -3,9 +3,9 @@
 %global group prometheus
 
 Name: nats_exporter
-Version: 0.20.2
+Version: 0.20.3
 Release: 1%{?dist}
-Summary: A prometheus exporter for NATS
+Summary: Prometheus exporter for NATS metrics
 License: ASL 2.0
 URL:     https://github.com/nats-io/prometheus-nats-exporter
 
@@ -17,7 +17,7 @@ Source2: %{name}.default
 Requires(pre): shadow-utils
 
 %description
-A prometheus exporter for NATS
+Prometheus exporter for NATS.
 
 %prep
 %setup -q -D -c prometheus-nats-exporter-v%{version}-linux-x86_64
@@ -55,9 +55,16 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Sat Sep 05 2026 Ivan Garcia <igarcia@cloudox.org> - 0.20.2
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 0.20.3-1
+- Update to 0.20.3
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- Dependency updates #458
+- Build with Go 1.27.2 #457 #447
+- Bump alpine to 3.24.2 in container image #451
+- CI action updates #440 #448 #449 #450 #453 #454 #455 #456
+* Sat Sep 05 2026 Ivan Garcia <igarcia@cloudox.org> - 0.20.2-1
 - Initial packaging for the 0.20.2 branch
-* Thu Aug 06 2026 Ivan Garcia <igarcia@cloudox.org> - 0.20.1
+* Thu Aug 06 2026 Ivan Garcia <igarcia@cloudox.org> - 0.20.1-1
 - Initial packaging for the 0.20.1 branch
-* Tue Mar 31 2026 Ivan Garcia <igarcia@cloudox.org> - 0.19.2
+* Tue Mar 31 2026 Ivan Garcia <igarcia@cloudox.org> - 0.19.2-1
 - Initial packaging for the 0.19.2 branch
