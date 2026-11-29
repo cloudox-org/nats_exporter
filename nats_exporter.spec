@@ -4,7 +4,7 @@
 
 Name: nats_exporter
 Version: 0.20.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Prometheus exporter for NATS metrics
 License: ASL 2.0
 URL:     https://github.com/nats-io/prometheus-nats-exporter
@@ -55,6 +55,8 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 0.20.3-2
+- Sign RPMs with the packages@cloudox.org GPG key (CADB06584F4D48AB)
 * Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 0.20.3-1
 - Update to 0.20.3
 - Publish RPMs as GitHub release assets instead of copying them over SSH
